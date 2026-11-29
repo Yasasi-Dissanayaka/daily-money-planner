@@ -3,6 +3,11 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --dashboard-sidebar-offset: 18rem;
+}
+
+html[data-sidebar-collapsed="true"] {
+  --dashboard-sidebar-offset: 5rem;
 }
 
 @theme inline {
@@ -23,6 +28,12 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@media (min-width: 1024px) {
+  .dashboard-shell-offset {
+    padding-left: calc(var(--dashboard-sidebar-offset) + 1.5rem) !important;
+  }
 }
 
 html[data-theme="dark"] {

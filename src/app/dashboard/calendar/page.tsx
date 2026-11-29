@@ -7,6 +7,7 @@ import { onAuthStateChanged, signOut, User } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import BrandLogo from "@/components/BrandLogo";
 import DashboardSidebar from "@/components/DashboardSidebar";
+import ProfileAvatar from "@/components/ProfileAvatar";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -61,11 +62,11 @@ export default function CalendarPage() {
 
   return (
     <div className="min-h-screen bg-[#f5f3ff] text-gray-900 pb-12">
-      <DashboardSidebar active="calendar" />
+      <DashboardSidebar active="calendar" email={user?.email} />
 
       <header className="bg-white/80 backdrop-blur-md border-b border-purple-100 sticky top-0 z-20">
-        <div className="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between gap-4 lg:pl-64">
-          <div className="flex items-center gap-3">
+        <div className="w-full px-5 py-4 flex items-center justify-between gap-4 dashboard-shell-offset lg:pr-8">
+          <div className="flex items-center gap-3 lg:hidden">
             <BrandLogo size={56} className="rounded-full shadow-sm" />
             <div>
               <h1 className="text-xl font-bold text-gray-900">MoneyMate</h1>
@@ -73,21 +74,19 @@ export default function CalendarPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <span className="hidden sm:inline-block text-sm text-gray-600 bg-purple-50 px-3.5 py-1.5 rounded-full font-medium">
-              {user?.email}
-            </span>
+          <div className="ml-auto flex items-center gap-2">
             <button
               onClick={handleLogout}
               className="text-sm font-semibold text-purple-700 hover:text-white border border-purple-200 hover:bg-purple-700 px-4 py-2 rounded-xl transition"
             >
-              Sign Out
+              Sign In
             </button>
+            <ProfileAvatar email={user?.email} />
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-5 lg:ml-64 pt-8 space-y-8">
+      <main className="w-full px-5 dashboard-shell-offset lg:pr-8 pt-8 space-y-8">
         <div>
           <p className="text-sm font-semibold text-purple-700">Planning</p>
           <h2 className="text-3xl font-bold text-gray-900 mt-1">
